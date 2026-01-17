@@ -1,0 +1,74 @@
+.dharmachakra-footer {
+    position: relative;
+    padding: 4rem 2rem 2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 1), rgba(10, 10, 10, 0.8));
+    border-top: 1px solid var(--glass-border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.chakra-container {
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.chakra-wheel {
+    font-size: 3rem;
+    color: var(--color-gold-dim);
+    animation: rotateChakra 20s linear infinite;
+    opacity: 0.3;
+}
+
+.sutra-box {
+    margin-bottom: 2rem;
+    max-width: 600px;
+}
+
+.sutra-box p {
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+}
+
+.social-links-footer {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.social-link {
+    color: var(--color-text-secondary);
+    transition: all 0.3s ease;
+    padding: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 50%;
+}
+
+.social-link:hover {
+    color: var(--active-realm-color);
+    border-color: var(--active-realm-color);
+    box-shadow: 0 0 10px rgba(var(--active-realm-color), 0.3);
+    transform: translateY(-2px);
+}
+
+.copyright {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+@keyframes rotateChakra {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,191 @@
+.yantra-control-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 1rem;
+}
+
+.yantra-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-gold);
+    color: var(--color-gold);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.yantra-toggle:hover {
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+    background: rgba(20, 20, 20, 0.9);
+}
+
+.yantra-toggle.active {
+    background: var(--active-realm-color);
+    color: var(--color-void);
+    border-color: var(--active-realm-color);
+}
+
+.yantra-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding-bottom: 1rem;
+}
+
+.yantra-option {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid var(--option-color);
+    color: var(--option-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    /* Vajra cut for buttons too? Maybe too small. Keep round for orbs. */
+}
+
+.yantra-option:hover,
+.yantra-option.active {
+    background: var(--option-color);
+    color: #000;
+    box-shadow: 0 0 15px var(--option-color);
+    margin-bottom: 0.5rem;
+}
+
+.tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--color-gold);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    margin-bottom: 5px;
+}
+
+.yantra-option:hover .tooltip {
+    opacity: 1;
+}
+
+/* Tabs */
+.yantra-tabs {
+    display: flex;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.yantra-tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    padding: 0.5rem;
+    font-family: var(--font-heading);
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s;
+}
+
+.yantra-tab.active {
+    color: var(--color-gold);
+    border-bottom: 2px solid var(--color-gold);
+}
+
+/* Grid for Theme Buttons */
+.yantra-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Vajra Controls */
+.vajra-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 150px;
+}
+
+.vajra-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.vajra-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+.vajra-toggle-btn {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--color-text-secondary);
+    color: var(--color-text-secondary);
+    padding: 0.2rem 0.6rem;
+    font-size: 0.7rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.vajra-toggle-btn.active {
+    border-color: var(--color-vajra);
+    color: var(--color-vajra);
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+}
+
+.vajra-select {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--color-text-secondary);
+    color: var(--color-gold);
+    font-size: 0.7rem;
+    padding: 0.2rem;
+    border-radius: 4px;
+}
+
+.vajra-colors {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.vajra-color-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.vajra-color-dot:hover {
+    transform: scale(1.2);
+}
+
+.vajra-color-dot.active {
+    border-color: white;
+    box-shadow: 0 0 5px currentColor;
+}

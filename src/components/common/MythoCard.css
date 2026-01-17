@@ -1,0 +1,95 @@
+.mytho-card-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.mytho-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(20, 20, 20, 0.6), rgba(10, 10, 10, 0.8));
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    width: 100%;
+    height: 100%;
+    /* Subtle Chamfer (Vajra Cut) */
+    clip-path: polygon(12px 0,
+            100% 0,
+            100% calc(100% - 12px),
+            calc(100% - 12px) 100%,
+            0 100%,
+            0 12px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.mytho-card:hover {
+    border-color: var(--active-realm-color);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, rgba(30, 30, 30, 0.7), rgba(20, 20, 20, 0.9));
+}
+
+.mytho-content {
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Internal Glow (Replaces Veins) */
+.energy-veins {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            var(--active-realm-color) 0%,
+            transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    mix-blend-mode: soft-light;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.mytho-card:hover .energy-veins {
+    opacity: 0.15;
+}
+
+/* Corner Decors - Minimalist */
+.corner-decor {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+    z-index: 3;
+    opacity: 0.6;
+}
+
+.top-left {
+    top: 8px;
+    left: 8px;
+    border-width: 1px 0 0 1px;
+}
+
+.top-right {
+    top: 8px;
+    right: 8px;
+    border-width: 1px 1px 0 0;
+}
+
+.bottom-right {
+    bottom: 8px;
+    right: 8px;
+    border-width: 0 1px 1px 0;
+}
+
+.bottom-left {
+    bottom: 8px;
+    left: 8px;
+    border-width: 0 0 1px 1px;
+}
+
+.mytho-card:hover .corner-decor {
+    border-color: var(--active-realm-color);
+    box-shadow: 0 0 5px var(--active-realm-color);
+    width: 12px;
+    height: 12px;
+}

@@ -1,0 +1,199 @@
+.about-page {
+    position: relative;
+    min-height: 200vh;
+    padding-top: var(--header-height);
+    overflow: hidden;
+}
+
+.maya-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 50% 50%, rgba(255, 69, 0, 0.05), transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.story-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    position: relative;
+}
+
+.about-header {
+    text-align: center;
+    margin-bottom: 6rem;
+}
+
+.about-header h1 {
+    font-size: 3.5rem;
+    color: var(--color-gold);
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-gold);
+    transform: translateX(-50%);
+    box-shadow: 0 0 15px var(--color-gold);
+    z-index: 0;
+}
+
+.story-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 6rem;
+    z-index: 1;
+    width: 100%;
+}
+
+.story-icon-wrapper {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--color-void-deep);
+    border: 2px solid var(--color-gold);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.story-content {
+    width: 42%;
+    background: rgba(20, 20, 20, 0.8);
+    /* More opaque to hide backend lines if any */
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    padding: 2rem;
+    position: relative;
+    /* Default to Right side (Index 0, Odd child) layout logic handles placement via margins */
+}
+
+/* Odd Children (1st, 3rd... Index 0, 2): Content on Right */
+.story-section:nth-child(odd) {
+    justify-content: flex-end;
+}
+
+.story-section:nth-child(odd) .story-content {
+    margin-left: 50%;
+    /* Fallback */
+    margin-left: 60px;
+    /* Space from center */
+    margin-right: 0;
+    text-align: left;
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+}
+
+/* But flex-end puts it at right edge. We need it relative to center. */
+/* Better Logic: direct sizing */
+.story-section:nth-child(odd) .story-content {
+    width: 40%;
+    margin-right: auto;
+    margin-left: 55%;
+    /* Push past center */
+}
+
+/* Wait, simpler flex logical: */
+.story-section:nth-child(odd) {
+    justify-content: flex-end;
+}
+
+.story-section:nth-child(odd) .story-content {
+    width: 42%;
+    margin-right: 5%;
+    /* Gap from edge */
+    margin-left: 0;
+}
+
+/* Even Children (2nd, 4th... Index 1, 3): Content on Left */
+.story-section:nth-child(even) {
+    justify-content: flex-start;
+    flex-direction: row;
+    /* Ensure no reverse, we handle manually */
+}
+
+.story-section:nth-child(even) .story-content {
+    width: 42%;
+    margin-left: 5%;
+    /* Gap from edge */
+    margin-right: 0;
+    text-align: right;
+    /* Aesthetic choice for left side */
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+
+.story-content h2 {
+    color: var(--color-gold);
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+}
+
+.story-content p {
+    color: var(--color-text-primary);
+    line-height: 1.8;
+}
+
+.about-footer {
+    text-align: center;
+    margin-top: 4rem;
+    padding-bottom: 4rem;
+    font-style: italic;
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 768px) {
+    .timeline-line {
+        left: 20px;
+    }
+
+    .story-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding-left: 3rem;
+    }
+
+    .story-section:nth-child(even) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .story-icon-wrapper {
+        position: absolute;
+        left: -20px;
+        width: 60px;
+        height: 60px;
+    }
+}

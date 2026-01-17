@@ -1,0 +1,102 @@
+.skills-section {
+    padding: 8rem 2rem;
+    position: relative;
+    z-index: 5;
+}
+
+.skills-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.section-subtitle {
+    display: block;
+    font-family: var(--font-heading);
+    color: var(--color-aether);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.section-header h2 {
+    font-size: 3rem;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.skill-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(10, 11, 30, 0.4) 100%);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.skill-card:hover {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+}
+
+.skill-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 1rem;
+}
+
+.skill-icon {
+    color: var(--color-gold);
+}
+
+.skill-header h3 {
+    font-size: 1.25rem;
+    color: var(--color-text-primary);
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: 600;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.skill-tag {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--color-text-secondary);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover .skill-tag {
+    border-color: rgba(99, 102, 241, 0.3);
+    color: var(--color-aether);
+}
+
+@media (max-width: 768px) {
+    .section-header h2 {
+        font-size: 2rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,128 @@
+/* Admin Layout Grid */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--color-void-deep);
+}
+
+/* Sidebar Styling */
+.admin-sidebar {
+    width: 260px;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1rem;
+    position: fixed;
+    height: 100vh;
+    z-index: 50;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+    margin-bottom: 3rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-gold);
+}
+
+.sidebar-title {
+    font-family: var(--font-heading);
+    color: var(--color-gold);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-family: var(--font-body);
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(255, 215, 0, 0.1);
+    color: var(--color-gold);
+}
+
+.sidebar-link.active {
+    border-left: 2px solid var(--color-gold);
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%);
+}
+
+.sidebar-footer {
+    border-top: 1px solid var(--glass-border);
+    padding-top: 1rem;
+    margin-top: auto;
+}
+
+/* Main Content Area */
+.admin-content {
+    flex: 1;
+    margin-left: 260px;
+    /* Match sidebar width */
+    padding: 2rem 3rem;
+    overflow-y: auto;
+}
+
+.admin-header {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-header h1 {
+    font-family: var(--font-heading);
+    color: var(--color-text-primary);
+    font-size: 2rem;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .admin-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .admin-content {
+        margin-left: 0;
+        padding: 1.5rem;
+    }
+
+    .admin-mobile-toggle {
+        display: block;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 100;
+        background: var(--color-gold);
+        color: black;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+}

@@ -1,0 +1,51 @@
+.custom-cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    pointer-events: none;
+    z-index: 10001;
+    transform-origin: center;
+    filter: drop-shadow(0 0 8px rgba(255, 69, 0, 0.6));
+    transition: transform 0.1s;
+}
+
+.cursor-spark {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: var(--color-vajra);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    box-shadow: 0 0 10px var(--color-vajra);
+    opacity: 0;
+}
+
+.custom-cursor.hover {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 69, 0, 0.4);
+    border-color: var(--color-agni);
+}
+
+.custom-cursor.clicking {
+    transform: scale(0.8);
+    background: var(--color-agni);
+}
+
+.cursor-trail {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-vajra);
+    opacity: 0.2;
+    filter: blur(10px);
+    pointer-events: none;
+    z-index: 9998;
+    transition: opacity 0.3s;
+}

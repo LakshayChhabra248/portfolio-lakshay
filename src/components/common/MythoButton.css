@@ -1,0 +1,145 @@
+/* Yantra Button (Diamond Spotlight) */
+.mytho-btn {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(10, 10, 10, 0.6);
+    /* Dark Glass */
+    border: none;
+    font-family: var(--font-heading);
+    color: var(--color-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: none !important;
+    /* Custom Cursor */
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-decoration: none;
+
+    /* Chamfered Corners (Vajra Shape) */
+    clip-path: polygon(15px 0, 100% 0,
+            100% calc(100% - 15px),
+            calc(100% - 15px) 100%,
+            0 100%,
+            0 15px);
+}
+
+/* Border Layer */
+.mytho-btn .mb-border {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--color-gold);
+    opacity: 0.3;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.mytho-btn:hover .mb-border {
+    opacity: 1;
+    border-color: var(--color-agni);
+    box-shadow: inset 0 0 15px rgba(255, 69, 0, 0.2);
+}
+
+/* Content Layer */
+.mytho-btn .mb-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* The Diamond Spotlight Glow */
+.mytho-btn .mb-glow-spot {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle,
+            rgba(255, 69, 0, 0.6) 0%,
+            /* Core Agni color */
+            rgba(255, 69, 0, 0.1) 40%,
+            /* Fade */
+            transparent 70%);
+    transform: translate(-50%, -50%) rotate(45deg);
+    /* Diamond Rotation */
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: screen;
+    /* Enhance brightness */
+}
+
+/* Reveal on hover */
+.mytho-btn:hover .mb-glow-spot {
+    opacity: 1;
+}
+
+/* Optional: Additional Diamond Shape Overlay for extra "Yantra" feel */
+.mytho-btn::after {
+    content: '';
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 215, 0, 0.8);
+    transform: translate(-50%, -50%) rotate(45deg);
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    z-index: 15;
+    /* Above content */
+    box-shadow: 0 0 10px var(--color-agni);
+}
+
+.mytho-btn:hover::after {
+    opacity: 1;
+}
+
+/* Variant: Secondary (Blue/Vajra) */
+.mytho-btn.secondary .mb-glow-spot {
+    background: radial-gradient(circle,
+            rgba(0, 191, 255, 0.6) 0%,
+            rgba(0, 191, 255, 0.1) 40%,
+            transparent 70%);
+}
+
+.mytho-btn.secondary:hover .mb-border {
+    border-color: var(--color-vajra);
+}
+
+.mytho-btn.secondary::after {
+    border-color: var(--color-vajra);
+    box-shadow: 0 0 10px var(--color-vajra);
+}
+
+/* Variant: Ghost (Transparent but Interactive) */
+.mytho-btn.ghost {
+    background: transparent;
+    padding: 0.5rem 1.5rem;
+    /* Smaller padding */
+}
+
+.mytho-btn.ghost .mb-border {
+    display: none;
+    /* No border by default */
+    border-color: rgba(255, 215, 0, 0.3);
+}
+
+.mytho-btn.ghost:hover .mb-border {
+    display: block;
+    /* Show border on hover */
+    opacity: 1;
+}
+
+.mytho-btn.ghost:hover {
+    background: rgba(10, 10, 10, 0.4);
+    /* Slight dim on hover */
+}
